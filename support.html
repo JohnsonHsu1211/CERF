@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>技術支援與常見問題 / Support &amp; FAQ — CEFR 英單精熟系統</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --inset: #F2EFE9;
+      --ink: #1C1917;
+      --muted: #78716C;
+      --border: #E7E2DA;
+      --accent: #1F6F54;
+      --accent-soft: rgba(31, 111, 84, 0.1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121210;
+        --card: #1C1B18;
+        --inset: #262420;
+        --ink: #F5F3EE;
+        --muted: #A8A29E;
+        --border: #2F2D28;
+        --accent: #43A683;
+        --accent-soft: rgba(67, 166, 131, 0.14);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px 72px;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 32px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(28px, 4vw, 36px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-bar a {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background-color: var(--inset);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-bar a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 28px 32px;
+      margin-bottom: 24px;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 0 0 24px;
+    }
+
+    .spec-item {
+      background-color: var(--inset);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .spec-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .spec-value {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 22px;
+      color: var(--ink);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 17px;
+      color: var(--accent);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul {
+      margin: 0 0 12px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    details {
+      background-color: var(--inset);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    details[open] {
+      border-color: var(--accent);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details .answer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 15px;
+    }
+
+    .contact-box {
+      background-color: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 16px;
+    }
+
+    code {
+      font-family: "SF Mono", Menlo, Monaco, monospace;
+      font-size: 0.9em;
+      background-color: var(--inset);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">App Support · 技術支援</span>
+      <h1>支援中心 · App Support</h1>
+      <p class="meta">
+        應用程式：<strong>CEFR 英單精熟系統</strong>（Bundle ID: <code>net.artkernel.cefr</code> · v1.0.0）<br />
+        系統需求：iOS 18.0 以上（支援 iPhone 與 iPad）
+      </p>
+      <nav class="nav-bar" aria-label="Page navigation">
+        <a href="#zh-hant">繁體中文</a>
+        <a href="#en">English</a>
+        <a href="./private.html">隱私權政策 / Privacy Policy</a>
+      </nav>
+    </header>
+
+    <section id="zh-hant" class="card">
+      <h2>繁體中文（使用說明與常見問題）</h2>
+
+      <div class="specs-grid">
+        <div class="spec-item">
+          <span class="spec-label">收錄詞庫</span>
+          <span class="spec-value">CEFR B1–C2 · 7,107 字</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">雙語例句</span>
+          <span class="spec-value">10,931 句</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">語音發音</span>
+          <span class="spec-value">100% 離線 CoreML TTS</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">帳號與廣告</span>
+          <span class="spec-value">免登入 · 零廣告</span>
+        </div>
+      </div>
+
+      <h3>常見問題（FAQ）</h3>
+
+      <details open>
+        <summary>1. 這款 App 需要網路或註冊帳號才能使用嗎？</summary>
+        <div class="answer">
+          不需要。所有單字庫、字根字首拆解、雙語例句與神經網路語音模型（CoreML TTS）皆已內建於 App 內，無需註冊帳號即可在飛航模式或無網路環境下完整使用所有功能。
+        </div>
+      </details>
+
+      <details>
+        <summary>2. 更換新 iPhone／iPad 或重裝 App 時，如何保留學習進度？</summary>
+        <div class="answer">
+          本 App 為了保障隱私，不會將學習資料上傳至任何雲端伺服器。請至 App 右上角「設定與備份」→ 點選「匯出學習紀錄 (.json)」將備份檔儲存至 iCloud 雲碟或「檔案」App；在新裝置安裝完成後，再於「設定與備份」選擇「匯入還原紀錄 (.json)」即可完整還原背誦進度、SRS 排程與簽到紀錄。
+        </div>
+      </details>
+
+      <details>
+        <summary>3. 點擊發音按鈕卻沒有聲音怎麼辦？</summary>
+        <div class="answer">
+          <ul>
+            <li>請先確認裝置側邊的<strong>靜音開關未開啟</strong>，並檢查媒體音量是否已調高。</li>
+            <li>若曾連接藍牙耳機或外接音響，請於「控制中心」確認音訊輸出裝置是否正確。</li>
+            <li>您也可以切換「美式發音人」、在「設定與備份」調整慢速朗讀倍率（<code>0.55x–0.95x</code>），或點選「試聽離線發音」測試。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>4. 艾賓浩斯間隔重複（SRS）是如何安排複習的？</summary>
+        <div class="answer">
+          每當您完成單字測驗或在字卡標記熟練程度時，系統會依答題正確與否動態計算下次最佳複習間隔。在「練習區」中可隨時查看今日待複習單字，並在遺忘臨界點前優先進行英翻中、中翻英或拼字練習。
+        </div>
+      </details>
+
+      <details>
+        <summary>5. 如何清除並重新開始學習紀錄？</summary>
+        <div class="answer">
+          建議先透過「設定與備份」匯出一份備份以防誤刪；若確認需要全部重置，可於「設定與備份」底部的「危險區域」點選「重置所有學習進度」，或刪除後重新安裝 App。
+        </div>
+      </details>
+
+      <h3>聯絡支援與問題回報</h3>
+      <p>若您遇到任何操作問題、發現字詞勘誤，或有功能建議，歡迎透過電子郵件與我們聯繫：</p>
+      <div class="contact-box">
+        <p><strong>客服信箱：</strong><a href="mailto:support@artkernel.net">support@artkernel.net</a></p>
+        <p style="margin-bottom: 0;">來信回報問題時，建議一併提供以下資訊以利快速排查：</p>
+        <ul style="margin-top: 6px; margin-bottom: 0;">
+          <li>裝置型號（例如：iPhone 16 Pro / iPad Air）與 iOS 版本</li>
+          <li>App 版本（例如：<code>1.0.0</code>）</li>
+          <li>發生問題的操作步驟或畫面截圖</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="en" class="card">
+      <h2>English (Support &amp; FAQ)</h2>
+
+      <div class="specs-grid">
+        <div class="spec-item">
+          <span class="spec-label">Vocabulary</span>
+          <span class="spec-value">CEFR B1–C2 · 7,107 Words</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Examples</span>
+          <span class="spec-value">10,931 Bilingual Sentences</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Pronunciation</span>
+          <span class="spec-value">100% Offline CoreML TTS</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Privacy</span>
+          <span class="spec-value">No Account · No Ads</span>
+        </div>
+      </div>
+
+      <h3>Frequently Asked Questions</h3>
+
+      <details open>
+        <summary>1. Does the app require an internet connection or an account?</summary>
+        <div class="answer">
+          No. The complete CEFR B1–C2 dictionary, root/affix breakdowns, example sentences, and CoreML neural speech synthesis models are bundled locally inside the app. No login or internet access is required.
+        </div>
+      </details>
+
+      <details>
+        <summary>2. How do I transfer my study progress to a new device?</summary>
+        <div class="answer">
+          To keep your data private, nothing is stored on developer servers. Open <strong>設定與備份 (Settings)</strong> in the top-right corner, tap <strong>匯出學習紀錄 (.json)</strong> to save a local JSON backup (e.g., to iCloud Drive or Files), and use <strong>匯入還原紀錄 (.json)</strong> on your new device to restore your vocabulary progress, SRS schedule, and check-in history.
+        </div>
+      </details>
+
+      <details>
+        <summary>3. Audio pronunciation is not playing. How can I fix it?</summary>
+        <div class="answer">
+          <ul>
+            <li>Make sure your iPhone/iPad Silent Mode switch is turned off and media volume is turned up.</li>
+            <li>Check Control Center to verify audio is not routed to a disconnected Bluetooth device.</li>
+            <li>Try switching the US voice, adjusting slow playback speed (<code>0.55x–0.95x</code>), or tapping <strong>試聽離線發音</strong> in Settings.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>4. How does the Spaced Repetition System (SRS) schedule reviews?</summary>
+        <div class="answer">
+          Based on your flashcard reviews and quiz results (EN→ZH, ZH→EN, and spelling), the SRS engine automatically schedules each word's next review date right before you are likely to forget it.
+        </div>
+      </details>
+
+      <h3>Contact &amp; Bug Reports</h3>
+      <p>For technical support, vocabulary feedback, or feature inquiries, please email our support team:</p>
+      <div class="contact-box">
+        <p><strong>Support Email:</strong> <a href="mailto:support@artkernel.net">support@artkernel.net</a></p>
+        <p style="margin-bottom: 0;">When reporting an issue, please include:</p>
+        <ul style="margin-top: 6px; margin-bottom: 0;">
+          <li>Your device model and iOS/iPadOS version</li>
+          <li>App version (e.g., <code>1.0.0</code>)</li>
+          <li>Steps to reproduce the issue or screenshots if available</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 Artkernel · CEFR 英單精熟系統 (net.artkernel.cefr) ·
+      <a href="./private.html">隱私權政策 / Privacy Policy</a>
+    </footer>
+  </main>
+</body>
+</html>
